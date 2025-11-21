@@ -1,0 +1,177 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1a2a6c, #b21f1f, #1a2a6c);
+    color: #333;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+}
+
+header {
+    background: linear-gradient(to right, #2c3e50, #4a6491);
+    color: white;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+.toolbar {
+    display: flex;
+    gap: 15px;
+}
+
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background: #27ae60;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #219653;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: #3498db;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: #2980b9;
+    transform: translateY(-2px);
+}
+
+.btn-danger {
+    background: #e74c3c;
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #c0392b;
+    transform: translateY(-2px);
+}
+
+.main-content {
+    display: flex;
+    height: 70vh;
+}
+
+.blockly-container {
+    flex: 3;
+    height: 100%;
+    border-right: 2px solid #ddd;
+}
+
+.code-panel {
+    flex: 1;
+    padding: 20px;
+    background: #f8f9fa;
+    overflow-y: auto;
+}
+
+.code-panel h3 {
+    margin-bottom: 15px;
+    color: #2c3e50;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 5px;
+}
+
+.code-output {
+    background: #2c3e50;
+    color: #ecf0f1;
+    padding: 15px;
+    border-radius: 5px;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    line-height: 1.5;
+    height: calc(100% - 50px);
+    overflow: auto;
+    white-space: pre-wrap;
+}
+
+/* Blockly customizations */
+#blocklyDiv {
+    height: 100%;
+    width: 100%;
+}
+
+.blocklySvg {
+    border: none !important;
+    background: #f8f9fa !important;
+}
+
+.blocklyMainBackground {
+    stroke: none !important;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .main-content {
+        flex-direction: column;
+        height: auto;
+    }
+    
+    .blockly-container {
+        height: 50vh;
+        border-right: none;
+        border-bottom: 2px solid #ddd;
+    }
+    
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .toolbar {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* Block categories styling */
+.blocklyToolboxDiv {
+    background: #2c3e50 !important;
+    color: white !important;
+    width: 250px !important;
+}
+
+.blocklyTreeLabel {
+    color: white !important;
+}
+
+.blocklyTreeRow {
+    background: #34495e !important;
+}
+
+.blocklyTreeRow:hover {
+    background: #3d566e !important;
+}

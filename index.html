@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arduino Blockly Visual Programming</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/blockly/blockly.min.js"></script>
+    <script>
+      // Define javascriptGenerator since it's not available via CDN
+      var javascriptGenerator = Blockly?.javascript || Blockly?.lua || Blockly?.python || Blockly?.dart || Blockly?.php || {};
+      
+      // If generators don't exist, create a minimal version
+      if (!javascriptGenerator.valueToCode) {
+        javascriptGenerator = {
+          valueToCode: function(block, name, order) {
+            return '0'; // Default value
+          },
+          ORDER_ATOMIC: 0,
+          workspaceToCode: function(workspace) {
+            return '// Generated code will appear here';
+          }
+        };
+      }
+    </script>
+    <script type="module" src="main.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Arduino Blockly Visual Programming</h1>
+            <div class="toolbar">
+                <button id="runButton" class="btn btn-primary">Run Code</button>
+                <button id="downloadButton" class="btn btn-secondary">Download Code</button>
+                <button id="clearButton" class="btn btn-danger">Clear Workspace</button>
+            </div>
+        </header>
+        
+        <div class="main-content">
+            <div id="blocklyDiv" class="blockly-container"></div>
+            
+            <div class="code-panel">
+                <h3>Generated Arduino Code</h3>
+                <pre id="codeOutput" class="code-output">void setup() {
+  // Your setup code will appear here
+}
+
+void loop() {
+  // Your loop code will appear here
+}</pre>
+            </div>
+        </div>
+    </div>
+    
+    <xml id="toolbox" style="display: none">
+        <category name="Logic" colour="210">
+            <block type="controls_if"></block>
+            <block type="logic_compare"></block>
+            <block type="logic_operation"></block>
+            <block type="logic_negate"></block>
+            <block type="logic_boolean"></block>
+            <block type="logic_null"></block>
+            <block type="logic_ternary"></block>
+        </category>
+        
+        <category name="Loops" colour="120">
+            <block type="controls_repeat_ext">
+                <value name="TIMES">
+                    <shadow type="math_number">
+                        <field name="NUM">10</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="controls_whileUntil"></block>
+            <block type="controls_for">
+                <value name="FROM">
+                    <shadow type="math_number">
+                        <field name="NUM">1</field>
+                    </shadow>
+                </value>
+                <value name="TO">
+                    <shadow type="math_number">
+                        <field name="NUM">10</field>
+                    </shadow>
+                </value>
+                <value name="BY">
+                    <shadow type="math_number">
+                        <field name="NUM">1</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="controls_flow_statements"></block>
+        </category>
+        
+        <category name="Math" colour="230">
+            <block type="math_number">
+                <field name="NUM">0</field>
+            </block>
+            <block type="math_arithmetic">
+                <value name="A">
+                    <shadow type="math_number">
+                        <field name="NUM">1</field>
+                    </shadow>
+                </value>
+                <value name="B">
+                    <shadow type="math_number">
+                        <field name="NUM">1</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="math_single">
+                <value name="NUM">
+                    <shadow type="math_number">
+                        <field name="NUM">9</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="math_trig">
+                <value name="NUM">
+                    <shadow type="math_number">
+                        <field name="NUM">45</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="math_constant"></block>
+            <block type="math_number_property">
+                <value name="NUMBER_TO_CHECK">
+                    <shadow type="math_number">
+                        <field name="NUM">0</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="math_round">
+                <value name="NUM">
+                    <shadow type="math_number">
+                        <field name="NUM">3.1</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="math_on_list"></block>
+            <block type="math_modulo">
+                <value name="DIVIDEND">
+                    <shadow type="math_number">
+                        <field name="NUM">64</field>
+                    </shadow>
+                </value>
+                <value name="DIVISOR">
+                    <shadow type="math_number">
+                        <field name="NUM">10</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="math_constrain">
+                <value name="VALUE">
+                    <shadow type="math_number">
+                        <field name="NUM">50</field>
+                    </shadow>
+                </value>
+                <value name="LOW">
+                    <shadow type="math_number">
+                        <field name="NUM">1</field>
+                    </shadow>
+                </value>
+                <value name="HIGH">
+                    <shadow type="math_number">
+                        <field name="NUM">100</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="math_random_int">
+                <value name="FROM">
+                    <shadow type="math_number">
+                        <field name="NUM">1</field>
+                    </shadow>
+                </value>
+                <value name="TO">
+                    <shadow type="math_number">
+                        <field name="NUM">100</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="math_random_float"></block>
+        </category>
+        
+        <category name="Text" colour="160">
+            <block type="text"></block>
+            <block type="text_join"></block>
+            <block type="text_append">
+                <value name="TEXT">
+                    <shadow type="text"></shadow>
+                </value>
+            </block>
+            <block type="text_length">
+                <value name="VALUE">
+                    <shadow type="text">
+                        <field name="TEXT">abc</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="text_isEmpty">
+                <value name="VALUE">
+                    <shadow type="text">
+                        <field name="TEXT"></field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="text_indexOf">
+                <value name="VALUE">
+                    <shadow type="text">
+                        <field name="TEXT">abc</field>
+                    </shadow>
+                </value>
+                <value name="FIND">
+                    <shadow type="text">
+                        <field name="TEXT">a</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="text_charAt">
+                <value name="VALUE">
+                    <shadow type="text">
+                        <field name="TEXT">abc</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="text_getSubstring">
+                <value name="STRING">
+                    <shadow type="text">
+                        <field name="TEXT">abcde</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="text_changeCase">
+                <value name="TEXT">
+                    <shadow type="text">
+                        <field name="TEXT">abc</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="text_trim">
+                <value name="TEXT">
+                    <shadow type="text">
+                        <field name="TEXT">abc</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="text_print">
+                <value name="TEXT">
+                    <shadow type="text">
+                        <field name="TEXT">abc</field>
+                    </shadow>
+                </value>
+            </block>
+            <block type="text_prompt_ext">
+                <value name="TEXT">
+                    <shadow type="text">
+                        <field name="TEXT">abc</field>
+                    </shadow>
+                </value>
+            </block>
+        </category>
+        
+        <category name="Variables" colour="330" custom="VARIABLE"></category>
+        <category name="Functions" colour="290" custom="PROCEDURE"></category>
+        
+        <sep></sep>
+        
+        <category name="Arduino" colour="180">
+            <category name="Digital I/O">
+                <block type="arduino_digital_write"></block>
+                <block type="arduino_digital_read"></block>
+                <block type="arduino_pin_mode"></block>
+            </category>
+            
+            <category name="Analog I/O">
+                <block type="arduino_analog_write"></block>
+                <block type="arduino_analog_read"></block>
+            </category>
+            
+            <category name="Time">
+                <block type="arduino_delay"></block>
+                <block type="arduino_delay_microseconds"></block>
+            </category>
+            
+            <category name="Serial">
+                <block type="arduino_serial_print"></block>
+                <block type="arduino_serial_println"></block>
+                <block type="arduino_serial_begin"></block>
+            </category>
+        </category>
+        
+        <category name="Sensors" colour="300">
+            <category name="Ultrasonic Sensor">
+                <block type="sensor_ultrasonic"></block>
+            </category>
+            
+            <category name="Temperature Sensor">
+                <block type="sensor_dht11_read"></block>
+                <block type="sensor_lm35_read"></block>
+            </category>
+            
+            <category name="Light Sensor">
+                <block type="sensor_light_read"></block>
+            </category>
+            
+            <category name="Sound Sensor">
+                <block type="sensor_sound_read"></block>
+            </category>
+            
+            <category name="PIR Motion Sensor">
+                <block type="sensor_pir_read"></block>
+            </category>
+            
+            <category name="Position Sensor">
+                <block type="sensor_joystick_read"></block>
+                <block type="sensor_potentiometer_read"></block>
+                <block type="sensor_rotary_encoder"></block>
+            </category>
+            
+            <category name="Environmental Sensor">
+                <block type="sensor_gas_read"></block>
+                <block type="sensor_soil_moisture_read"></block>
+                <block type="sensor_bmp180_read"></block>
+                <block type="sensor_ir_distance_read"></block>
+            </category>
+            
+            <category name="Input Sensor">
+                <block type="sensor_button_read"></block>
+                <block type="sensor_rfid_read"></block>
+            </category>
+            
+            <category name="Motion Sensor">
+                <block type="sensor_mpu6050_read"></block>
+            </category>
+        </category>
+        
+        <category name="Actuators" colour="240">
+            <category name="LED">
+                <block type="actuator_led_on"></block>
+                <block type="actuator_led_off"></block>
+                <block type="actuator_led_blink"></block>
+            </category>
+            
+            <category name="Servo Motor">
+                <block type="actuator_servo_write"></block>
+                <block type="actuator_servo_read"></block>
+            </category>
+            
+            <category name="DC Motor">
+                <block type="actuator_motor_on"></block>
+                <block type="actuator_motor_off"></block>
+            </category>
+            
+            <category name="Buzzer">
+                <block type="actuator_buzzer_on"></block>
+                <block type="actuator_buzzer_off"></block>
+                <block type="actuator_buzzer_tone"></block>
+            </category>
+        </category>
+    </xml>
+</body>
+</html>
