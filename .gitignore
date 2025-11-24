@@ -1,1 +1,38 @@
-0
+```
+# Unity project files
+Library/
+Temp/
+Obj/
+Build/
+Builds/
+*.unityproj
+*.sln
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.meta
+*.log
+*.tmp
+csc.rsp
+.mbp
+.vs/
+.idea/
+
+# Unity generated files
+*.unitypackage
+Assets/AssetStoreTools*
+
+# Build artifacts
+*.dll
+*.exe
+*.pdb
+*.mdb
+*.exe.config
+*.userprefs
+
+# System files
+.DS_Store
+Thumbs.db
+```

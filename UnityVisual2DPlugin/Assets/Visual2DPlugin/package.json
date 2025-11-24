@@ -1,0 +1,18 @@
+{
+  "name": "com.visual2d.gamedesigner",
+  "version": "1.0.0",
+  "displayName": "Visual 2D Game Designer",
+  "description": "A visual designer plugin for creating 2D games in Unity",
+  "unity": "2019.4",
+  "keywords": [
+    "2d",
+    "designer",
+    "visual",
+    "level",
+    "editor"
+  ],
+  "author": {
+    "name": "Visual2D Team"
+  },
+  "type": "tool"
+}
